@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Project Hub</title>
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a2d;
+      --card-hover: #18233d;
+      --text: #f5f7ff;
+      --muted: #9ca8c7;
+      --border: #263352;
+      --blue: #60a5fa;
+      --green: #34d399;
+      --purple: #a78bfa;
+      --orange: #fb923c;
+      --pink: #f472b6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family:
+        Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, #18264a 0, transparent 35%),
+        radial-gradient(circle at top right, #24163e 0, transparent 30%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 20px 60px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .group {
+      margin-bottom: 42px;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .group-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      font-size: 1.25rem;
+      background: #1d2945;
+    }
+
+    .group h2 {
+      font-size: 1.35rem;
+    }
+
+    .group-description {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 3px;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 180px;
+      padding: 22px;
+      background: rgba(18, 26, 45, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      text-decoration: none;
+      color: var(--text);
+      transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--card-hover);
+      border-color: var(--blue);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-icon {
+      font-size: 1.7rem;
+    }
+
+    .arrow {
+      color: var(--muted);
+      font-size: 1.2rem;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin: 16px 0 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 0.9rem;
+    }
+
+    .url {
+      margin-top: 18px;
+      color: var(--blue);
+      font-size: 0.78rem;
+      word-break: break-all;
+    }
+
+    .architecture .group-icon {
+      color: var(--blue);
+    }
+
+    .learning .group-icon {
+      color: var(--green);
+    }
+
+    .finance .group-icon {
+      color: var(--orange);
+    }
+
+    .tools .group-icon {
+      color: var(--purple);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      margin-top: 50px;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 28px 14px 40px;
+      }
+
+      header {
+        margin-bottom: 36px;
+      }
+
+      .projects {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: 160px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <header>
+      <h1>🚀 Project Hub</h1>
+      <p>My collection of learning resources, architecture references, and finance tools.</p>
+    </header>
+
+    <!-- SOFTWARE & ARCHITECTURE -->
+    <section class="group architecture">
+      <div class="group-header">
+        <div class="group-icon">🏗️</div>
+        <div>
+          <h2>Software, Architecture & Development</h2>
+          <div class="group-description">
+            Architecture references, developer guides and technical resources.
+          </div>
+        </div>
+      </div>
+
+      <div class="projects">
+
+        <a class="card" href="https://dno-psi.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">📐</span>
+              <span class="arrow">↗</span>
+            </div>
+            <h3>DNO Platform Architecture</h3>
+            <p>
+              High-level design, low-level design and architecture diagrams
+              for the DNO platform.
+            </p>
+          </div>
+          <div class="url">dno-psi.vercel.app</div>
+        </a>
+
+        <a class="card" href="https://dip-olive.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">💻</span>
+              <span class="arrow">↗</span>
+            </div>
+            <h3>Developer Guides Portal</h3>
+            <p>
+              AI, architecture, cloud, computer science, languages,
+              SDLC and developer study guides.
+            </p>
+          </div>
+          <div class="url">dip-olive.vercel.app</div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- LEARNING & STUDY -->
+    <section class="group learning">
+      <div class="group-header">
+        <div class="group-icon">📚</div>
+        <div>
+          <h2>Learning & Study</h2>
+          <div class="group-description">
+            Study plans, certification preparation and learning resources.
+          </div>
+        </div>
+      </div>
+
+      <div class="projects">
+
+        <a class="card" href="https://study-plan-blue.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">🗺️</span>
+              <span class="arrow">↗</span>
+            </div>
+            <h3>Technology Study Plans</h3>
+            <p>
+              Technology catalog with study plans and searchable subjects
+              and topics.
+            </p>
+          </div>
+          <div class="url">study-plan-blue.vercel.app</div>
+        </a>
+
+        <a class="card" href="https://ccarp.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">📝</span>
+              <span class="arrow">↗</span>
+            </div>
+            <h3>CCAR-P Study Hub</h3>
+            <p>
+              Cheatsheet reference and interactive practice exam sets
+              for CCAR-P preparation.
+            </p>
+          </div>
+          <div class="url">ccarp.vercel.app</div>
+        </a>
+
+        <a class="card" href="https://learnypus.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">🧠</span>
+              <span class="arrow">↗</span>
+            </div>
+            <h3>Learnypus</h3>
+            <p>
+              Learning and educational resource hub.
+            </p>
+          </div>
+          <div class="url">learnypus.vercel.app</div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- FINANCE & INVESTING -->
+    <section class="group finance">
+      <div class="group-header">
+        <div class="group-icon">📈</div>
+        <div>
+          <h2>Finance, Investing & Trading</h2>
+          <div class="group-description">
+            Investing education, market knowledge and financial tracking.
+          </div>
+        </div>
+      </div>
+
+      <div class="projects">
+
+        <a class="card" href="https://investor-manual.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">📊</span>
+              <span class="arrow">↗</span>
+            </div>
+            <h3>The Investor's Manual</h3>
+            <p>
+              Economics, investing, valuation, market theory and
+              fundamental analysis.
+            </p>
+          </div>
+          <div class="url">investor-manual.vercel.app</div>
+        </a>
+
+        <a class="card" href="https://tradermanual.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">📉</span>
+              <span class="arrow">↗</span>
+            </div>
+            <h3>Trader's Manual</h3>
+            <p>
+              Trading and market reference covering India and global markets.
+            </p>
+          </div>
+          <div class="url">tradermanual.vercel.app</div>
+        </a>
+
+        <a class="card" href="https://target-tracker-plum.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">🎯</span>
+              <span class="arrow">↗</span>
+            </div>
+            <h3>TargetTracker</h3>
+            <p>
+              Financial tracking application for monitoring targets and progress.
+            </p>
+          </div>
+          <div class="url">target-tracker-plum.vercel.app</div>
+        </a>
+
+      </div>
+    </section>
+
+    <footer>
+      Project Hub · 2026
+    </footer>
+
+  </div>
+</body>
+</html>
